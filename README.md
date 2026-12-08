@@ -5,25 +5,28 @@
 ![FastAPI](https://img.shields.io/badge/FastAPI-backend-009688?logo=fastapi&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-Postgres--ready-003B57?logo=sqlite&logoColor=white)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
-![Status](https://img.shields.io/badge/status-rebuilding-orange)
+![Status](https://img.shields.io/badge/status-alpha-orange)
 
 **TerraByte** is a web platform for farmers in Maharashtra with five roles: farmers, agri-input vendors,
 equipment rental vendors, agriculture experts and admins. The UI is available in **English, Hindi and Marathi**.
 
-> **Status (Phases 1 and 2 of 4 done).** The prototype is being rebuilt so that every workflow, model and
-> number is real; only the users are test accounts.
+> **Status: alpha (Phases 1-3 of 4 done).** Every workflow, model and number is real; only the users are
+> test accounts (`backend/DEMO_ACCOUNTS.md`).
 >
-> - **Real now:** our own FastAPI backend and database, sign-in with server-side roles and admin approvals;
->   the marketplace (vendor products → farmer orders → accept/ship/deliver, stock and totals on the server);
->   equipment rentals (bookings with overlap checks, owner requests and calendar); consultations with experts,
->   expert articles, the KVK directory (empty until the verified list is imported) and its admin import
->   status; forum with reports and moderation; notifications; farm accounts with summaries and CSV export;
->   settings and fields; every dashboard and analytics page (numbers computed from the database, empty
->   states when there is no data).
-> - **Still demo:** soil monitoring, smart irrigation, crop planning, disease detection, precision fertilizer,
->   price forecast, government schemes and weather. Each shows a **"Demo data — this page is being rebuilt"**
->   banner (weather shows "coming soon"). The old disease, fertilizer and price models are not served (their
->   API answers `503 being rebuilt`) until they are retrained and evaluated in Phase 3.
+> - **Workflows:** own FastAPI backend and local SQLite database, sign-in with server-side roles and admin
+>   approvals; marketplace (vendor products → farmer orders → accept/ship/deliver, stock and totals on the
+>   server); equipment rentals (bookings with overlap checks, calendar); expert consultations, articles and
+>   the 50 Maharashtra KVKs; forum with moderation; notifications; farm accounts with CSV export; dashboards
+>   and analytics computed from the database.
+> - **Farm data:** Open-Meteo weather with rule-based advisories; FAO-56 irrigation water balance; Soil Health
+>   Card ratings → fertilizer dose in bags (MPKV Krishi Darshani 2026); crop calendar; 26 schemes and MSP
+>   tables (PIB). Every figure shows its source and verification date.
+> - **Models:** disease model v1 (11 crops; 95-100 % top-1 on held-out images from its training sources,
+>   31-80 % on photos from unseen sources, non-leaf photos rejected; see `backend/models/disease/MODEL_CARD.md`);
+>   mandi prices from data.gov.in with forecasts shown only where they beat a naive baseline, always as a range.
+> - **Not yet:** onion, okra, brinjal, pomegranate, banana, wheat and chickpea diseases; full daily price
+>   ingestion needs a personal data.gov.in key; Hindi/Marathi agronomy text and the treatment table await
+>   native-speaker and agronomist review.
 
 ---
 
@@ -34,7 +37,7 @@ terra-byte-main/
 ├── backend/                 # FastAPI API (uv project)
 │   ├── terrabyte/           # app: config, db, models/, schemas/, routers/, services/, security, seed
 │   ├── tests/               # pytest
-│   ├── legacy/              # old Flask prototype + its models and Pune price datasets (reference only)
+│   ├── datasets/            # Pune APMC price history 2021-2025 (imported by terrabyte-import-legacy-prices)
 │   ├── DEMO_ACCOUNTS.md     # demo logins created by the seed command
 │   └── .env.example         # backend settings (copy to backend/.env)
 ├── src/                     # React + TypeScript frontend
@@ -105,7 +108,7 @@ npm run typecheck && npm run lint && npm test && npm run build
 1. **Foundation** (done): backend, data model, auth, roles, approvals, seed users, i18n, mobile layout, CI.
 2. **Workflows** (done): marketplace orders, equipment bookings, consultations and KVKs, forum and moderation,
    notifications, farm accounts, real admin analytics.
-3. **Real data and models:** weather (Open-Meteo), FAO-56 irrigation, soil-test fertilizer doses from official
+3. **Real data and models** (done): weather (Open-Meteo), FAO-56 irrigation, soil-test fertilizer doses from official
    recommendations, mandi prices from data.gov.in, honestly benchmarked price forecasts, a retrained disease
    model that can say "not sure", curated schemes and KVK directory, model metrics from held-out evaluations.
 4. **Polish:** full Hindi/Marathi coverage, accessibility, performance, deployment notes.

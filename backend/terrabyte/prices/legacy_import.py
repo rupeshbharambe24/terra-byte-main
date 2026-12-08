@@ -1,6 +1,6 @@
 """``terrabyte-import-legacy-prices``: load the 2025 prototype's Pune APMC price files.
 
-The four Excel files in ``backend/legacy/datasets`` hold one row per day (2021-01-01 to
+The four Excel files in ``backend/datasets/pune_apmc_2021_2025`` hold one row per day (2021-01-01 to
 2025-05-27) for onion, potato, tomato and bhindi in Pune district. The market changes from day
 to day inside each file, so every row is stored under its own market. The files came from
 Agmarknet via the 2025 prototype; some values are fractional, i.e. the prototype averaged
@@ -20,7 +20,7 @@ from terrabyte.db import Database
 from terrabyte.prices import normalise as norm
 from terrabyte.prices.store import PriceRow, UpsertResult, log_import, upsert_rows
 
-LEGACY_DIR = BACKEND_DIR / "legacy" / "datasets"
+LEGACY_DIR = BACKEND_DIR / "datasets" / "pune_apmc_2021_2025"
 LEGACY_FILES = (
     "Onion_Merged_with_distance.xlsx",
     "Potato_with_distances.xlsx",

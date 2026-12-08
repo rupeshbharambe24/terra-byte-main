@@ -12,7 +12,7 @@ http://127.0.0.1:8000/api/docs (development only).
 | `uv run terrabyte-seed --reset` | **drop every table** and recreate the development database (refused in production) |
 | `uv run terrabyte-admin create-admin --name ... --phone ...` | create a real admin |
 | `uv run terrabyte-import-kvk <file.json> [--dry-run]` | import the verified KVK directory |
-| `uv run terrabyte-import-legacy-prices` | import the Pune APMC history 2021-01-01 → 2025-05-27 from `legacy/datasets` (each row under its own market) |
+| `uv run terrabyte-import-legacy-prices` | import the Pune APMC history 2021-01-01 → 2025-05-27 from `datasets/pune_apmc_2021_2025` (each row under its own market) |
 | `uv run terrabyte-ingest-prices current [--commodity X ...]` | today's Maharashtra mandi prices from data.gov.in |
 | `uv run terrabyte-ingest-prices history --commodity X --market Y [--days N]` | recent history of one series |
 | `uv run terrabyte-ingest-prices series [--days N]` | history of every series in `terrabyte/reference/price_series.json` |

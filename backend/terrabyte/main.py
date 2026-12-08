@@ -30,7 +30,6 @@ from terrabyte.routers import (
     me,
     notifications,
     prices,
-    rebuilding,
     reference,
     rentals,
     uploads,
@@ -92,7 +91,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         reference,
         prices,
         disease,
-        rebuilding,
     ):
         app.include_router(module.router, prefix="/api")
 
