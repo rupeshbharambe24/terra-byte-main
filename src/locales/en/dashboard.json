@@ -151,7 +151,7 @@
     "title": "Model performance",
     "subtitle": "Held-out evaluation results produced by our evaluation scripts.",
     "emptyTitle": "No evaluated models yet",
-    "emptyBody": "The disease, fertilizer and price models are being rebuilt. Their held-out evaluation results, produced by our evaluation scripts, will appear here when that work is done. Until then no accuracy figures are shown.",
+    "emptyBody": "No model evaluation results have been loaded yet (they are added with terrabyte-load-model-metrics after the evaluation scripts run). Until then no accuracy figures are shown.",
     "model": "Model",
     "dataset": "Evaluation data",
     "metric": "Metric",

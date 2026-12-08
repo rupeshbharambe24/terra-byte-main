@@ -25,13 +25,13 @@ interface Feature {
 const FEATURES: Feature[] = [
   { key: 'accounts', icon: UserCheck, available: true },
   { key: 'languages', icon: Languages, available: true },
-  { key: 'marketplace', icon: ShoppingCart, available: false },
-  { key: 'rentals', icon: Tractor, available: false },
-  { key: 'advice', icon: Users, available: false },
-  { key: 'fertilizer', icon: FlaskConical, available: false },
-  { key: 'weather', icon: CloudSun, available: false },
-  { key: 'prices', icon: LineChart, available: false },
-  { key: 'disease', icon: Bug, available: false },
+  { key: 'marketplace', icon: ShoppingCart, available: true },
+  { key: 'rentals', icon: Tractor, available: true },
+  { key: 'advice', icon: Users, available: true },
+  { key: 'fertilizer', icon: FlaskConical, available: true },
+  { key: 'weather', icon: CloudSun, available: true },
+  { key: 'prices', icon: LineChart, available: true },
+  { key: 'disease', icon: Bug, available: true },
 ];
 
 const REPO_URL = 'https://github.com/rupeshbharambe24/terra-byte-main';
