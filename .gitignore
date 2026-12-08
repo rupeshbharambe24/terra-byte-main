@@ -35,6 +35,8 @@ __pycache__/
 .venv/
 venv/
 
-# Secrets: never commit service-account keys
-backend/firebase-serviceAccountKey.json
+# Secrets: never commit credential files
 *serviceAccountKey*.json
+
+# Backend runtime data (SQLite database, uploads, generated JWT secret)
+backend/data/
